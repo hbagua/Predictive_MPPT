@@ -5,7 +5,6 @@ Boost-Converter Photovoltaic Systems*. It compares six maximum power point track
 constant-voltage baselines on a single-diode PV module (Kyocera KC200GT) feeding an averaged boost converter, and
 separates the effects of sensing, online adaptation and receding-horizon optimization.
 
-> Status: manuscript submitted. Replace `[DOI]` below once the repository is archived.
 
 ## Contents
 
