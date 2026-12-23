@@ -60,8 +60,6 @@ python run_upgraded_benchmarks.py
 # 4. Generate figures
 python make_figures.py --res results --out figures
 
-# 5. Optional: rebuild LaTeX tables and macros from results/
-python build_manuscript.py --res results --template main_template.tex --out main.tex
 ```
 
 Outputs are saved as CSV tables (`results/scenario_*.csv`, `results/ablation.csv`), NumPy trace archives (`results/traces_*.npz`), JSON summaries, and figures (`figures/*.pdf`, `figures/*.png`).
