@@ -93,4 +93,4 @@ If you use this code, please cite the accompanying manuscript:
 
 ## License
 
-BSD-3-Clause (add a `LICENSE` file before making the repository public).
+BSD-3-Clause.
