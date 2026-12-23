@@ -91,8 +91,8 @@ because the NumPy substitute gives different results.
 
 ## How to cite
 
-This code is used in a manuscript to be considered in Scientific Reports Journal, to be If you use this code, please cite the paper:
-
+This code is used in a manuscript to be considered in Scientific Reports Journal, if you use this code, please cite the paper:
+"a reference to be added after Editor's decision regarding the manuscript, please contact the author below for more information".
 ## Contact
 
 Hakim Bagua, Department of Electronics and Telecommunication, University of Ouargla, Algeria
