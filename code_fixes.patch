@@ -1,0 +1,64 @@
+diff -ru -x __pycache__ -x results a/pv_adaptive_mpc.py b/pv_adaptive_mpc.py
+--- a/pv_adaptive_mpc.py	2026-12-11 10:53:14.000000000 +0000
++++ b/pv_adaptive_mpc.py	2026-12-13 08:26:47.634782601 +0000
+@@ -358,7 +358,7 @@
+         self.spec = spec
+         self.kind, self.n_upd = kind, max(1, int(round(T_ref / Tc)))
+         self.dV, self.tol, self.vref = dV, tol, v0
+-        self.avg_n, self.buf = avg_n, []
++        self.avg_n, self.buf = min(avg_n, max(1, self.n_upd // 3)), []
+         self.k = 0
+         self.prev = None
+         self.dir = 1.0
+@@ -373,7 +373,7 @@
+         V = float(np.mean([b[0] for b in self.buf]))
+         I = float(np.mean([b[1] for b in self.buf]))
+         if I < 0.02 * self.spec.Isc:      # (almost) open circuit: fractional-Voc restart
+-            self.vref = 0.78 * V
++            self.vref = 0.78 * self.spec.Voc   # fraction of Voc, not of the (collapsed) measured V
+             self.prev = None
+             return self.vref
+         if self.prev is not None:
+@@ -427,7 +427,7 @@
+     """
+ 
+     def __init__(self, Tc, conv, lim, Np=10, Nc=5, Qv=1.0, Qf=5.0, Rd=0.02,
+-                 rho=200.0, Vn=26.3, rho_q=5.0, eps=1e-3, max_iter=4000):
++                 rho=200.0, Vn=26.3, rho_q=5.0, eps=1e-6, max_iter=4000):
+         self.Tc, self.c, self.lim = Tc, conv, lim
+         self.Np, self.Nc, self.Qv, self.Qf, self.Rd = Np, Nc, Qv, Qf, Rd
+         self.rho, self.Vn, self.rho_q = rho, Vn, rho_q
+@@ -666,6 +666,10 @@
+     """Run one closed-loop simulation.  env(t) -> (G, Tcell)."""
+     rng = np.random.default_rng(seed)
+     plant = Plant(spec, conv, mismatch)
++    # apply the scenario limits to the controller as well as to the metrics
++    ctrl.lim = ctrl.pi.lim = lim
++    if ctrl.mpc:
++        ctrl.mpc.lim = lim
+     ctrl.reset()
+     ctrl.delay = noise.delay
+     n = int(round(T_end / Tc))
+diff -ru -x __pycache__ -x results a/run_upgraded_benchmarks.py b/run_upgraded_benchmarks.py
+--- a/run_upgraded_benchmarks.py	2026-12-11 10:54:02.000000000 +0000
++++ b/run_upgraded_benchmarks.py	2026-12-13 08:26:47.624317647 +0000
+@@ -30,6 +30,8 @@
+     import osqp  # noqa: F401
+     SOLVER_BACKEND = "osqp"
+ except ImportError:
++    if os.environ.get("ALLOW_ADMM_FALLBACK") != "1":
++        raise
+     import osqp_admm_fallback as osqp
+     sys.modules["osqp"] = osqp
+     SOLVER_BACKEND = "osqp_admm_fallback (pure NumPy/SciPy ADMM)"
+@@ -130,8 +132,8 @@
+         J_N[:3, :] = Sx[-1]
+         J_N[3, Nc - 1] = 1.0
+ 
+-        Puu = 2 * sc ** 2 * (Jv.T @ (w[:, None] * Jv) + wr * D.T @ D + J_N.T @ Pf @ J_N)
+-        qu = 2 * sc * (Jv.T @ (w * r) + wr * D.T @ cdel + J_N.T @ (Pf @ xi_N))
++        Puu = 2 * sc ** 2 * (Jv.T @ (w[:, None] * Jv) + wr * D.T @ D + J_N.T @ (Pf - Q_aug) @ J_N)
++        qu = 2 * sc * (Jv.T @ (w * r) + wr * D.T @ cdel + J_N.T @ ((Pf - Q_aug) @ xi_N))
+ 
+         nz = Nc + 2
+         P = np.zeros((nz, nz))

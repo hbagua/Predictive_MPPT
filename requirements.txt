@@ -1,0 +1,10 @@
+# Core dependencies for Predictive_MPPT
+# Recommended Python version: 3.12
+# To pin exact installed versions after setup, run: pip freeze > requirements.txt
+
+numpy
+scipy
+pandas
+matplotlib
+pvlib
+osqp
