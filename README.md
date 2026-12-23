@@ -22,7 +22,7 @@ It compares six MPPT controllers (`P&O`, `INC`, `MPC-INC`, `MPC-nom`, `Adapt-PI`
 
 ## Requirements & Setup
 
-You need **Python 3.12** and the packages listed in `requirements.txt` (`numpy`, `scipy`, `pandas`, `matplotlib`, `pvlib`, `osqp`). A LaTeX installation is only required if you compile the manuscript with `build_manuscript.py`.
+You need **Python 3.12** and the packages listed in `requirements.txt` (`numpy`, `scipy`, `pandas`, `matplotlib`, `pvlib`, `osqp`).
 
 ```bash
 git clone https://github.com/hbagua/Predictive_MPPT.git
