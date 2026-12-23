@@ -22,9 +22,6 @@ Python code for the simulation study *Online Estimation of an Effective Cell-Tem
 
 * Python 3.12
 * `numpy`, `scipy`, `pandas`, `matplotlib`, `pvlib`, `osqp`
-* A LaTeX installation is only needed to build the manuscript (`build_manuscript.py`), not to run the simulations.
-
-Tested on Linux with a single CPU core. A full run of all scenarios takes roughly 30 min.
 
 ## Installation
 
@@ -64,8 +61,6 @@ python run_upgraded_benchmarks.py
 # 4. Generate figures from saved results
 python make_figures.py --res results --out figures
 
-# 5. (Optional) Populate the LaTeX manuscript tables and macros from results/
-python build_manuscript.py --res results --template main_template.tex --out main.tex
 ```
 
 Outputs are written as CSV files (`results/scenario_*.csv`, `results/ablation.csv`), trace archives (`results/traces_*.npz`), JSON summaries (`results/model_constants.json`, `results/scenario_F_days.json`), and figures (`figures/*.pdf`, `figures/*.png`). All random seeds are fixed (tuning: `11–14`; Scenarios D and G/`H`: `101–103`; Scenario E: `201–210`).
