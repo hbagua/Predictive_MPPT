@@ -89,7 +89,8 @@ If you use this code, please cite the accompanying manuscript:
 
 > Bagua, H., Rachedi, M. Y., Rabehi, A., & Habib, M. *Online Estimation of an Effective Cell-Temperature Offset for Model-Based and Predictive MPPT of Boost-Converter Photovoltaic Systems*. (Under review; full citation will be added upon publication.)
 
-**Contact:** Hakim Bagua, University of Ouargla, Algeria (`bagua.hakim@univ-ouargla.dz`).
+**Contact:** 
+Hakim Bagua, University of Ouargla, Algeria (`bagua.hakim@univ-ouargla.dz`),
 Abdelaziz Rabehi, University of Djelfa, Algeria ('abdelaziz.rabehi@univ-djelfa.dz').
 
 ## License
