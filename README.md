@@ -40,7 +40,7 @@ pip freeze > requirements.txt
 
 ## Running the Benchmark
 
-A full run on a single CPU core (Linux) takes about 30 minutes. All random seeds are fixed (tuning: `11–14`; Scenarios D and G/`H`: `101–103`; Scenario E: `201–210`).
+All random seeds are fixed (tuning: `11–14`; Scenarios D and G/`H`: `101–103`; Scenario E: `201–210`).
 
 ```bash
 mkdir -p results data/processed figures
