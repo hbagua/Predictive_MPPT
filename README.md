@@ -91,7 +91,7 @@ because the NumPy substitute gives different results.
 
 ## How to cite
 
-If you use this code, please cite the paper:
+This code is used in a manuscript to be considered in Scientific Reports Journal, to be If you use this code, please cite the paper:
 
 ## Contact
 
